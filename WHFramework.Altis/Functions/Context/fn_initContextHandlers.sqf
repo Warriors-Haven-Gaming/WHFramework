@@ -19,28 +19,13 @@ if (isClass (configFile >> "CfgPatches" >> "cba_keybinding")) then {
         [DIK_LWIN, [false, false, false]]
     ] call CBA_fnc_addKeybind;
 } else {
-    private _addFallbackHandlers = {
-        private _display = findDisplay 46;
-        if (isNull _display) exitWith {};
-
-        _display displayAddEventHandler ["KeyDown", {
-            params ["", "_key"];
-            if (_key isEqualTo DIK_LWIN) then {call WHF_fnc_contextMenuShow};
-            nil
-        }];
-        _display displayAddEventHandler ["KeyUp", {
-            params ["", "_key"];
-            if (_key isEqualTo DIK_LWIN) then {call WHF_fnc_contextMenuHide};
-        }];
-    };
-
-    if (isNull findDisplay 46) then {
-        [_addFallbackHandlers] spawn {
-            params ["_addFallbackHandlers"];
-            waitUntil {!isNull findDisplay 46};
-            call _addFallbackHandlers;
-        };
-    } else {
-        call _addFallbackHandlers;
-    };
+    findDisplay 46 displayAddEventHandler ["KeyDown", {
+        params ["", "_key"];
+        if (_key isEqualTo DIK_LWIN) then {call WHF_fnc_contextMenuShow};
+        nil
+    }];
+    findDisplay 46 displayAddEventHandler ["KeyUp", {
+        params ["", "_key"];
+        if (_key isEqualTo DIK_LWIN) then {call WHF_fnc_contextMenuHide};
+    }];
 };

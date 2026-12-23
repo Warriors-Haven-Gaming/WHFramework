@@ -19,14 +19,17 @@ params ["_player"];
 if (!hasInterface) exitWith {};
 if (isMultiplayer) then {["InitializePlayer", [player]] call BIS_fnc_dynamicGroups};
 
-// Functions that require mission display
-call WHF_fnc_initContextHandlers;
-call WHF_fnc_initCruiseKeybind;
-call WHF_fnc_initDetainKeybind;
-call WHF_fnc_initEarplugsKeybind;
-call WHF_fnc_initHolsterKeybind;
-call WHF_fnc_initMagRepackKeybind;
-call WHF_fnc_initMinimapHandlers;
+spawn {
+    scriptName "initPlayerLocal.sqf";
+    waitUntil [{!isNull findDisplay 46}, 30, 1];
+    call WHF_fnc_initContextHandlers;
+    call WHF_fnc_initCruiseKeybind;
+    call WHF_fnc_initDetainKeybind;
+    call WHF_fnc_initEarplugsKeybind;
+    call WHF_fnc_initHolsterKeybind;
+    call WHF_fnc_initMagRepackKeybind;
+    call WHF_fnc_initMinimapHandlers;
+};
 
 spawn WHF_fnc_laserLightLoop;
 spawn WHF_fnc_updateChannelLoop;
